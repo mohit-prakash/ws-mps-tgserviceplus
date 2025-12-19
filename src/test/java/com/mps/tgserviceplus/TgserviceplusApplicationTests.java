@@ -1,10 +1,10 @@
-package com.mps.ws_mps_tgupload;
+package com.mps.tgserviceplus;
 
 import org.junit.jupiter.api.Test;
 import org.springframework.boot.test.context.SpringBootTest;
 
 @SpringBootTest
-class WsMpsTguploadApplicationTests {
+class TgserviceplusApplicationTests {
 
 	@Test
 	void contextLoads() {

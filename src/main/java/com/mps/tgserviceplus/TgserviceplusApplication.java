@@ -1,13 +1,13 @@
-package com.mps.ws_mps_tgupload;
+package com.mps.tgserviceplus;
 
 import org.springframework.boot.SpringApplication;
 import org.springframework.boot.autoconfigure.SpringBootApplication;
 
 @SpringBootApplication
-public class WsMpsTguploadApplication {
+public class TgserviceplusApplication {
 
 	public static void main(String[] args) {
-		SpringApplication.run(WsMpsTguploadApplication.class, args);
+		SpringApplication.run(TgserviceplusApplication.class, args);
 	}
 
 }
