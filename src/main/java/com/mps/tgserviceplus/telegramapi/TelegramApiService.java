@@ -76,6 +76,7 @@ public class TelegramApiService {
                 });
     }
 
+    //May be used for sending text messages in future
     public Mono<TelegramApiResponse<TelegramMessage>> sendMessage(TelegramApiRequest request) {
         if (request.getChatId() == null || request.getText() == null) {
             return Mono.error(new IllegalArgumentException("chatId and text are required"));

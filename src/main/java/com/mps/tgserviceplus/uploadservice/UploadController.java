@@ -1,6 +1,8 @@
 package com.mps.tgserviceplus.uploadservice;
 
 import com.mps.tgserviceplus.telegramapi.TelegramMediaType;
+import io.swagger.v3.oas.annotations.Operation;
+import io.swagger.v3.oas.annotations.tags.Tag;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.MediaType;
@@ -10,17 +12,22 @@ import org.springframework.util.StringUtils;
 import org.springframework.web.bind.annotation.*;
 import reactor.core.publisher.Mono;
 
+@Tag(
+        name = "Upload Controller",
+        description = "Upload media to Telegram chats using chat name and caption"
+)
 @RestController
-@RequestMapping("/api")
+@RequestMapping("/api/upload")
 @RequiredArgsConstructor
 public class UploadController {
 
     private final UploadService uploadService;
 
-    @PostMapping(
-            value = "/upload",
-            consumes = MediaType.MULTIPART_FORM_DATA_VALUE
+    @Operation(
+            summary = "Upload media to Telegram",
+            description = "Uploads media to Telegram chats using chat name, caption and sendAs (document, photo, video, audio)."
     )
+    @PostMapping(consumes = MediaType.MULTIPART_FORM_DATA_VALUE)
     public Mono<ResponseEntity<UploadResponse>> upload(
 
             @RequestParam("chatName") String chatName,
