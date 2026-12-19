@@ -22,6 +22,7 @@ import reactor.core.publisher.Mono;
 public class UploadController {
 
     private final UploadService uploadService;
+    private final UploadTelethonService uploadTelethonService;
 
     @Operation(
             summary = "Upload media to Telegram",
@@ -52,5 +53,18 @@ public class UploadController {
                                         .build()
                         )
                 );
+    }
+
+    @Operation(
+            summary = "Upload progress",
+            description = "Get the progress of an ongoing upload using the upload ID."
+    )
+    @GetMapping("/progress/{uploadId}")
+    public Mono<ResponseEntity<UploadProgressResponse>> getUploadProgress(
+            @PathVariable String uploadId
+    ) {
+        return uploadTelethonService.getUploadProgress(uploadId)
+                .map(ResponseEntity::ok)
+                .defaultIfEmpty(ResponseEntity.notFound().build());
     }
 }

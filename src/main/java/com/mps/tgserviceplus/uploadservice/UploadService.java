@@ -18,7 +18,7 @@ public class UploadService {
         return uploadServiceHelper.getFileSizeInMb(uploadRequest.getFile())
                 .subscribeOn(Schedulers.boundedElastic())
                 .flatMap(fileSizeInMb -> {
-                    if (fileSizeInMb > 50) {
+                    if (fileSizeInMb > 50 || uploadRequest.getTelegramMediaType()== null) {
                         log.info("File size is greater than 50MB, using Telethon for upload");
                         return uploadViaTelethonService(uploadRequest);
                     } else {

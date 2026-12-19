@@ -42,4 +42,11 @@ public class UploadTelethonService {
                             .bodyToMono(UploadResponse.class);
                 });
     }
+
+    public Mono<UploadProgressResponse> getUploadProgress(String uploadId) {
+        return webClient.get()
+                .uri(telethonBaseUrl + "/api/upload_progress?upload_id={uploadId}", uploadId)
+                .retrieve()
+                .bodyToMono(UploadProgressResponse.class);
+    }
 }

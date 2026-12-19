@@ -9,5 +9,5 @@ public class UploadRequest {
     private String chatName;
     private String caption;
     private FilePart file;
-    private TelegramMediaType telegramMediaType = TelegramMediaType.DOCUMENT;
+    private TelegramMediaType telegramMediaType;
 }
